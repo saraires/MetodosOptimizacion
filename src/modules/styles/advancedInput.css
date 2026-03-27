@@ -1,0 +1,129 @@
+/* Advanced Function Input Styles */
+.advanced-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.function-input {
+  flex: 1;
+  resize: vertical;
+  min-height: 40px;
+  max-height: 80px;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.5), rgba(15, 15, 30, 0.7)) !important;
+  font-family: 'Courier New', 'Ubuntu Mono', monospace !important;
+  letter-spacing: 0.3px !important;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+  border-radius: 6px !important;
+  color: var(--text-light) !important;
+  transition: all 0.2s ease !important;
+}
+
+.function-input:focus {
+  border-color: var(--accent-gold) !important;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.25) !important;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.7), rgba(15, 15, 30, 0.9)) !important;
+  max-height: 200px;
+}
+
+.function-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.symbol-toggle {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(122, 211, 192, 0.08));
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--accent-gold);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  letter-spacing: 2px;
+  transition: all 0.2s ease;
+  height: fit-content;
+  font-family: 'Ubuntu', 'Segoe UI', sans-serif;
+  font-weight: 600;
+}
+
+.symbol-toggle:hover {
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+  transform: scale(1.05);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(122, 211, 192, 0.12));
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.symbols-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  gap: 8px;
+  background: rgba(212, 175, 55, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 6px;
+  padding: 12px;
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.symbol-btn {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(122, 211, 192, 0.05));
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  color: var(--accent-gold);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  font-family: 'Ubuntu', 'Segoe UI', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.symbol-btn:hover {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(122, 211, 192, 0.1));
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+  transform: translateY(-2px);
+  color: var(--accent-cyan);
+}
+
+.input-hints {
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 6px 10px;
+  background: rgba(212, 175, 55, 0.04);
+  border-left: 2px solid rgba(212, 175, 55, 0.2);
+  border-radius: 4px;
+  line-height: 1.4;
+}
+
+.input-hints code {
+  color: var(--accent-gold);
+  background: rgba(212, 175, 55, 0.08);
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+}

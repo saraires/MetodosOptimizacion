@@ -1,0 +1,212 @@
+/* Variables CSS globales */
+:root {
+  --primary-dark: #0f0f1e;
+  --secondary-dark: #1a1a2e;
+  --accent-gold: #d4af37;
+  --accent-silver: #c0c0c0;
+  --accent-blue: #2a9fd8;
+  --accent-cyan: #7dd3c0;
+  --text-light: #f5f5f5;
+  --text-muted: #a8a8a8;
+  --border-color: rgba(212, 175, 55, 0.15);
+  --shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Estilos globales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Ubuntu', 'Segoe UI', 'Trebuchet MS', sans-serif;
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+/* Botones */
+.btn {
+  padding: 10px 20px;
+  border: 1px solid var(--accent-gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(122, 211, 192, 0.05));
+  color: var(--accent-gold);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Ubuntu', 'Segoe UI', sans-serif;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover:not(:disabled) {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4), inset 0 0 20px rgba(122, 211, 192, 0.1);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-execute {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(0, 217, 255, 0.1));
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+  font-size: 14px;
+  padding: 12px;
+}
+
+.btn-reset {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(167, 139, 250, 0.1));
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+}
+
+/* Inputs y Inputs */
+input[type='number'],
+input[type='text'],
+textarea {
+  background-color: rgba(26, 26, 46, 0.6);
+  border: 1px solid var(--border-color);
+  color: var(--text-light);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: 'Ubuntu', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  letter-spacing: 0.2px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+input.error,
+textarea.error {
+  border-color: #e74c3c;
+  box-shadow: 0 0 12px rgba(231, 76, 60, 0.3);
+}
+
+/* Secciones */
+.section {
+  background: linear-gradient(135deg, rgba(22, 33, 62, 0.6), rgba(26, 26, 46, 0.8));
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section h3 {
+  color: var(--accent-gold);
+  margin-bottom: 12px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Mensajes de error */
+.error-message {
+  display: block;
+  color: var(--accent-red);
+  font-size: 12px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  background: rgba(255, 107, 107, 0.1);
+  border-left: 2px solid var(--accent-red);
+  border-radius: 2px;
+}
+
+.required {
+  color: var(--accent-red);
+  margin-left: 4px;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-green));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent-green), var(--accent-blue));
+}
+
+/* Animaciones */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+  }
+}
+
+.glow {
+  animation: glow 2s infinite;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}

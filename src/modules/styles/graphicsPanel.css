@@ -1,0 +1,104 @@
+/* Graphics Panel Styles - Mejorado con Chart.js */
+.graphics-panel {
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.5), rgba(15, 15, 30, 0.7));
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+  height: 100%;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.graphics-panel:hover {
+  border-color: rgba(0, 255, 136, 0.4);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.1);
+}
+
+.graphics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+.graphics-header h3 {
+  color: #00ff88;
+  font-size: 14px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Ubuntu', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  flex: 1;
+}
+
+.chart-type-badge {
+  background: rgba(0, 217, 255, 0.1);
+  color: #00d9ff;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  white-space: nowrap;
+}
+
+.graphics-container {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.graphics-container canvas {
+  max-width: 100%;
+  height: 100% !important;
+}
+
+.no-data-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #ff6b6b;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Animación de entrada */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.graphics-panel {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .graphics-panel {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .graphics-header h3 {
+    font-size: 12px;
+  }
+
+  .chart-type-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}

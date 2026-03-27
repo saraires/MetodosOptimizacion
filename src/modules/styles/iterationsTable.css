@@ -1,0 +1,251 @@
+/* Iterations Table Styles */
+.iterations-table-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(26, 26, 46, 0.4);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.table-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.table-title {
+  font-size: 1.1rem;
+  color: #00ff88;
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.table-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #00d9ff;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 0.95rem;
+  color: #00ff88;
+  font-weight: 700;
+  font-family: 'Ubuntu', 'Courier New', monospace;
+}
+
+.stat-value.converged {
+  color: #00ff88;
+}
+
+.stat-value.not-converged {
+  color: #ff6b6b;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 217, 255, 0.15);
+  background: rgba(26, 26, 46, 0.6);
+}
+
+.iterations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: 'Ubuntu', 'Segoe UI', monospace;
+  letter-spacing: 0.2px;
+  background: transparent;
+}
+
+.iterations-table thead {
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+}
+
+.col-header {
+  padding: 14px 16px;
+  color: #00ff88;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  font-family: 'Ubuntu', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  border-right: 1px solid rgba(0, 255, 136, 0.1);
+}
+
+.col-header:last-child {
+  border-right: none;
+}
+
+.iteration-row {
+  border-bottom: 1px solid rgba(0, 217, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.iteration-row:hover {
+  background: rgba(0, 217, 255, 0.1);
+}
+
+.iteration-row.last {
+  background: linear-gradient(90deg, rgba(0, 255, 136, 0.1), rgba(0, 217, 255, 0.08));
+  font-weight: 600;
+  border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+}
+
+.col-data {
+  padding: 12px 16px;
+  color: #00d9ff;
+  text-align: center;
+  border-right: 1px solid rgba(0, 217, 255, 0.05);
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+}
+
+.col-data:last-child {
+  border-right: none;
+}
+
+.iteration-row.last .col-data {
+  color: #00ff88;
+  font-weight: 700;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid rgba(0, 217, 255, 0.1);
+}
+
+.btn-expand {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(0, 217, 255, 0.1));
+  border: 1px solid rgba(0, 255, 136, 0.4);
+  color: #00ff88;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Ubuntu', 'Segoe UI', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-expand:hover {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.25), rgba(0, 217, 255, 0.15));
+  border-color: #00ff88;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-expand:active {
+  transform: translateY(0);
+}
+
+.table-message {
+  padding: 12px 16px;
+  background: rgba(0, 217, 255, 0.05);
+  border-left: 3px solid #00d9ff;
+  border-radius: 4px;
+  color: #00d9ff;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.table-message p {
+  margin: 0;
+}
+
+.iterations-table.empty,
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: rgba(0, 217, 255, 0.5);
+}
+
+.empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Scrollbar styling */
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: rgba(0, 217, 255, 0.05);
+  border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 255, 136, 0.4), rgba(0, 217, 255, 0.4));
+  border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 255, 136, 0.6), rgba(0, 217, 255, 0.6));
+}
+
+@media (max-width: 768px) {
+  .iterations-table-container {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .table-stats {
+    gap: 12px;
+  }
+
+  .col-header,
+  .col-data {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .table-wrapper {
+    max-height: 400px;
+  }
+
+  .btn-expand {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+}
